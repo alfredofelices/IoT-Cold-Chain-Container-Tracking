@@ -1,0 +1,29 @@
+services:
+  telemetry_dbservice:
+    build: ./dbservice
+    environment:
+      - MYSQL_ROOT_PASSWORD=secret1234
+      - MYSQL_USER=fic_db_user
+      - MYSQL_PASSWORD=secret1234
+      - MYSQL_DATABASE=fic_data
+    ports:
+      - "3306:3306"
+
+  telemetry_microservice:
+    build: ./logic
+    ports:
+      - "5001:5001"
+    links:
+      - "telemetry_dbservice:telemetry_dbservice"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5001
+      - DBHOST=telemetry_dbservice
+      - DBUSER=fic_db_user
+      - DBPASSWORD=secret1234
+      - DBDATABASE=fic_data
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - "./logic/code:/etc/usr/src/app"
+    depends_on:
+      - telemetry_dbservice

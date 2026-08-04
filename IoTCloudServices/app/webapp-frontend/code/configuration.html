@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración del Contenedor</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="./style.css" />
+    <script src="./configuration.js"></script>
+</head>
+<body>
+    <div class="page-container">
+        <h2>Configuración del Contenedor</h2>
+
+        <div id="configuration_viewer">
+            <label>Configuración del vehículo:</label>
+        </div>
+
+        <div id="configuration_assigner">
+            <fieldset>
+                <legend>Configuración</legend>
+                <label for="samplingFrequencyInputText">Nueva Frecuencia de Muestreo:</label><br>
+                <input type="text" id="samplingFrequencyInputText" name="samplingFrequencyInputText" value="2"><br>
+                <label for="sendingFrequencyInputText">Nueva Frecuencia de Envío:</label><br>
+                <input type="text" id="sendingFrequencyInputText" name="sendingFrequencyInputText" value="2"><br><br>
+                <button type="button" onclick="update_configuration()">Enviar</button>
+            </fieldset>
+        </div>
+
+        <div>
+            <input type="button" class="back-btn" onclick="location.href='./index.html';" value="Volver" />
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+services:
+  dbservice:
+    build: ./dbService
+    environment:
+      - MYSQL_ROOT_PASSWORD=secret1234
+      - MYSQL_USER=fic_db_user
+      - MYSQL_PASSWORD=secret1234
+      - MYSQL_DATABASE=fic_data
+    ports:
+      - "3306:3306"
+
+  devices_microservice:
+    build: ./logic
+    ports:
+      - "5002:5002"
+    links:
+      - "dbservice:dbservice"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5002
+      - DBHOST=dbservice
+      - DBUSER=fic_db_user
+      - DBPASSWORD=secret1234
+      - DBDATABASE=fic_data
+      - PYTHONUNBUFFERED=1
+      - MESSAGE_ROUTER_ADDRESS: message_router
+      - MESSAGE_ROUTER_PORT: 5000
+    volumes:
+      - "./logic/code:/etc/usr/src/app"
+    depends_on:
+      - dbservice

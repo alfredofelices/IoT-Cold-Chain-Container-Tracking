@@ -1,0 +1,42 @@
+services:
+  control_unit:
+    build: ./ControlUnit
+    image: control_unit
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PORT=65431
+      - MQTT_SERVER_ADDRESS=mosquitto
+      - MQTT_SERVER_PORT=1883
+    volumes:
+      - ./ControlUnit/code:/etc/usr/src/code
+    networks:
+      - default
+      - fic-services
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import socket; s=socket.socket(); s.settimeout(2); s.connect(('localhost',65431)); s.close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+  sensors_simulator:
+    build: ./SensorsSimulator
+    image: sensors_simulator
+    environment:
+      - PYTHONUNBUFFERED=1
+      - UC_SIMULATOR_HOST=control_unit
+      - UC_SIMULATOR_PORT=65431
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+    volumes:
+      - ./SensorsSimulator/code:/etc/usr/src/code
+    networks:
+      - default
+      - fic-services
+    depends_on:
+      control_unit:
+        condition: service_healthy
+
+networks:
+  fic-services:
+    external: true
+    name: iotcloudservices_fic-services
