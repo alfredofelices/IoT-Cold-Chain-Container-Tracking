@@ -42,7 +42,7 @@ SensorsSimulator → (TCP) → ControlUnit → (MQTT) → mosquitto → message_
 3. Open the dashboard at [http://localhost:8888](http://localhost:8888).
 
 ## Contributors
-Developed in collaboration with Mario Camara Latorre and Carmen Serrano.
+Developed in collaboration with Mario Camara Latorre and Carmen Serrano Lopez.
 
 ## Notes
 - `GOOGLE_API_KEY` must be set in your environment (or a `.env` file) before running `launch.sh` — no key is bundled with the repo.
